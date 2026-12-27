@@ -1,141 +1,160 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shaya Music - Free Music, SA Artists & Song Discovery</title>
-<meta name="description" content="Discover songs, play free legal music, upload your MP3 and promote SA independent artists.">
+<title>Shaya Music - My MP3 Player & Playlist</title>
+<meta name="description" content="Upload your own MP3 songs, make playlist and play free. By Shaya Earn Network.">
 <meta name="theme-color" content="#07090f">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <style>
 :root{--bg:#07090f;--panel:#10131d;--panel2:#141927;--line:#22283a;--text:#f5f7fb;--muted:#9aa3b5;--gold:#f5c518}
-*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--text);font-family:system-ui,Arial,sans-serif;line-height:1.6;padding-bottom:190px}
-a{color:var(--gold);text-decoration:none}.wrap{max-width:900px;margin:auto;padding:0 18px}
+*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--text);font-family:system-ui,Arial,sans-serif;line-height:1.5;padding-bottom:118px}
+a{color:var(--gold);text-decoration:none}.wrap{max-width:760px;margin:auto;padding:0 16px}
 .top{position:sticky;top:0;z-index:30;background:rgba(7,9,15,.94);border-bottom:1px solid var(--line)}
-.top-in{height:66px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-weight:900;color:#fff;display:flex;align-items:center;gap:10px}.logo img{width:42px;height:42px;border-radius:13px}.logo span{color:var(--gold)}.logo small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted)}
-.install{display:none;background:var(--gold);color:#111;border:0;padding:10px 16px;border-radius:99px;font-weight:900}
-.hero{padding:42px 0 8px;text-align:center;background:radial-gradient(650px 300px at 50% 0%,rgba(245,197,24,.16),transparent 65%)}
-.kicker{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:2px}h1{font-size:44px;line-height:1.08;margin:12px 0}h1 span{color:var(--gold)}h2{font-size:26px}.mut{color:var(--muted)}
-.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}.badges span{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:12px;font-weight:800}
-.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:24px;padding:24px;margin-top:18px}
-.search{width:100%;padding:16px 20px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:#fff;font-size:16px;outline:none}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.filter{padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:#fff;font-weight:800;cursor:pointer}.filter.active{background:var(--gold);color:#111}
-.song{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:10px}
-.cover{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#f5c518,#ff7a18);display:flex;align-items:center;justify-content:center;font-size:26px;flex:0 0 56px}
-.song-info{flex:1;min-width:0}.song-info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.song-info span{color:var(--muted);font-size:13px}
-.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:#fff;font-size:17px;cursor:pointer;flex:0 0 42px;display:flex;align-items:center;justify-content:center}
+.top-in{height:60px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;color:#fff;display:flex;align-items:center;gap:9px}.logo img{width:38px;height:38px;border-radius:11px}.logo span{color:var(--gold)}.logo small{display:block;font-size:8px;letter-spacing:2px;color:var(--muted)}
+.install{display:none;background:var(--gold);color:#111;border:0;padding:9px 14px;border-radius:99px;font-weight:900}
+.hero{padding:30px 0 4px;text-align:center;background:radial-gradient(600px 260px at 50% 0%,rgba(245,197,24,.16),transparent 65%)}
+.kicker{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:2px}h1{font-size:38px;line-height:1.08;margin:10px 0}h1 span{color:var(--gold)}h2{font-size:22px}.mut{color:var(--muted);font-size:14px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:14px}
+.drop{border:2px dashed #39415c;border-radius:16px;padding:24px 14px;text-align:center;cursor:pointer;margin-top:12px}
+input[type=file]{display:none}
+.search{width:100%;padding:12px 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:#fff;font-size:15px;outline:none;margin-top:12px}
+.song{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:8px 10px;margin-top:7px}
+.song.active{border-color:var(--gold)}
+.cover{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#f5c518,#ff7a18);display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 38px}
+.song-info{flex:1;min-width:0}.song-info b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.song-info span{color:var(--muted);font-size:12px}
+.icon-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:#fff;font-size:14px;cursor:pointer;flex:0 0 34px;display:flex;align-items:center;justify-content:center}
 .play-btn{background:var(--gold);color:#111;font-weight:900}
-.btn{display:block;width:100%;text-align:center;background:var(--gold);color:#111;border:0;padding:16px;border-radius:99px;font-weight:900;margin-top:14px;cursor:pointer}
+.btn{display:block;width:100%;text-align:center;background:var(--gold);color:#111;border:0;padding:14px;border-radius:99px;font-weight:900;margin-top:12px;cursor:pointer}
 .btn-dark{background:var(--panel2);color:#fff;border:1px solid var(--line)}
-.drop{border:2px dashed #39415c;border-radius:20px;padding:30px 18px;text-align:center;cursor:pointer}input[type=file]{display:none}
-.banner-box{text-align:center;min-height:250px;margin-top:18px;display:flex;align-items:center;justify-content:center}
-details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:10px}summary{font-weight:900;cursor:pointer}
-.player{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:rgba(16,19,29,.98);border:1px solid var(--line);border-radius:24px;padding:16px}
-.now{display:flex;align-items:center;gap:12px}.controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
-.main-play{width:58px;height:58px;border-radius:50%;background:var(--gold);color:#111;border:0;font-size:24px;font-weight:900}.ctrl{background:none;border:0;color:#fff;font-size:22px}.ctrl.on{color:var(--gold)}
-input[type=range]{width:100%;accent-color:var(--gold);margin-top:10px}.times{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
-.bottom-nav{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-top:18px;text-align:center}.bottom-nav a{background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:800;padding:11px 4px;border-radius:99px}.bottom-nav a.active{background:var(--gold);color:#111}
-footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
-@media(max-width:640px){h1{font-size:34px}.card{padding:19px}}
+.banner-box{text-align:center;min-height:250px;margin-top:14px;display:flex;align-items:center;justify-content:center}
+.nav{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-top:16px;text-align:center}
+.nav a{background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:800;padding:10px 4px;border-radius:99px}.nav a.active{background:var(--gold);color:#111}
+.player{position:fixed;left:10px;right:10px;bottom:10px;z-index:50;background:rgba(16,19,29,.98);border:1px solid var(--line);border-radius:18px;padding:10px 12px}
+.now{display:flex;align-items:center;gap:10px}.now .cover{width:38px;height:38px;flex-basis:38px}
+.controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
+.main-play{width:42px;height:42px;border-radius:50%;background:var(--gold);color:#111;border:0;font-size:18px;font-weight:900;cursor:pointer}
+.ctrl{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}.ctrl.on{color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);margin-top:6px;height:18px}
+.times{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:-2px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+@media(max-width:640px){h1{font-size:32px}}
 </style></head><body>
 <header class="top"><div class="wrap top-in">
-<a class="logo" href="index.html"><img src="icon.png" alt="Shaya Music"><div>SHAYA <span>MUSIC</span><small>BY SHAYA EARN NETWORK</small></div></a>
+<a class="logo" href="https://shayaearnnetworkza.github.io/shaya-music/"><img src="icon.png" alt="Shaya Music"><div>SHAYA <span>MUSIC</span><small>BY SHAYA EARN NETWORK</small></div></a>
 <button class="install" id="installBtn">Install App</button></div></header>
-<main class="wrap">
-<section class="hero"><div class="kicker">FREE MUSIC • SA ARTISTS • SOUTH AFRICA</div>
-<h1>Discover music<br><span>play free & legal</span></h1>
-<p class="mut">Song catalog, free legal downloads, your own MP3 player, SA artist promotion.</p>
-<div class="badges"><span>🎧 Play</span><span>⬇️ Legal Download</span><span>📂 Upload MP3</span><span>🇿🇦 SA Artists</span></div>
-<nav class="bottom-nav"><a class="active" href="index.html">Music</a><a href="https://shayaearnnetworkza.github.io/shaya-audio/">Audio</a><a href="https://shayaearnnetworkza.github.io/shaya-convert/">Convert</a><a href="https://t.me/ShayaWatchAllBot">Earn</a></nav></section>
 
-<section class="card" id="library"><h2>🎧 Music Library</h2>
-<p class="mut">⬇️ = free legal download. ▶ Official = opens official listening search.</p>
-<input class="search" id="search" type="search" placeholder="Search song, artist or category" style="margin-top:14px">
-<div class="filters" id="filters"></div>
-<p class="mut" id="songCount" style="margin-top:12px">Loading songs...</p>
-<div id="songList"></div>
-<button class="btn btn-dark" id="loadMore">Load More Songs</button></section>
+<main class="wrap">
+<section class="hero"><div class="kicker">MY MP3 PLAYER • SOUTH AFRICA</div>
+<h1>Upload songs<br><span>make your playlist</span></h1>
+<p class="mut">Your MP3s stay on your device. No songs are uploaded to server.</p>
+<nav class="nav">
+<a class="active" href="https://shayaearnnetworkza.github.io/shaya-music/">Music</a>
+<a href="https://shayaearnnetworkza.github.io/shaya-audio/">Audio</a>
+<a href="https://shayaearnnetworkza.github.io/shaya-convert/">Convert</a>
+<a href="https://shayaearnnetworkza.github.io/shaya-earn-network/">Shaya Earn</a>
+</nav></section>
+
+<section class="card">
+<h2>📂 Add My Songs</h2>
+<p class="mut">Select MP3 files from your phone or computer.</p>
+<div class="drop" id="drop"><b>Tap to choose MP3 files</b><p class="mut">You can select many songs at once</p></div>
+<input type="file" id="file" accept="audio/*" multiple>
+<button class="btn btn-dark" id="clearBtn">Clear Playlist</button>
+</section>
+
+<section class="card">
+<h2>🎧 My Playlist</h2>
+<p class="mut" id="count">No songs yet. Upload MP3s to start.</p>
+<input class="search" id="search" type="search" placeholder="Search my playlist">
+<div id="list"></div>
+</section>
 
 <div class="banner-box"><div data-banner-id="6157596"></div></div>
 
-<section class="card"><h2>📂 My MP3 Player</h2>
-<p class="mut">Upload songs from your phone. Files stay on your device.</p>
-<div class="drop" id="drop" style="margin-top:14px"><b>Tap to choose MP3 files</b><p class="mut">Select many songs</p></div>
-<input type="file" id="file" accept="audio/*" multiple><div id="myList"></div></section>
-
-<section class="card"><h2>🇿🇦 SA Artist Promotion</h2>
-<p class="mut">Submit your own song for free promotion. You must own song or have permission. Approved songs get play + download.</p>
-<a class="btn" href="https://t.me/ShayaEarnNetwork">Submit Song on Telegram</a>
-<button class="btn btn-dark" id="shareBtn">Share Shaya Music</button></section>
-
-<section class="card"><h2>FAQ</h2>
-<details><summary>Why some songs no download?</summary><p class="mut">Catalog songs are for discovery. Download only for free legal and approved artist songs.</p></details>
-<details><summary>Are my MP3s uploaded?</summary><p class="mut">No, they play from your device only.</p></details>
-<details><summary>How artists submit?</summary><p class="mut">Send MP3, cover, artist name on Telegram. Only your own music.</p></details></section>
-
-<section class="card"><h2>More Shaya Apps</h2>
+<section class="card">
+<h2>More Shaya Earn Network</h2>
 <a class="btn" href="https://shayaearnnetworkza.github.io/shaya-audio/">Shaya Audio</a>
 <a class="btn btn-dark" href="https://shayaearnnetworkza.github.io/shaya-convert/">Shaya Convert</a>
-<a class="btn btn-dark" href="https://shayaearnnetworkza.github.io/shaya-earn-network/">All Bots & Apps</a></section>
-<footer>© 2026 Shaya Earn Network • Shaya Music<br>Only download music you own or have permission to use</footer>
+<a class="btn btn-dark" href="https://shayaearnnetworkza.github.io/shaya-earn-network/">Shaya Earn Network</a>
+<button class="btn btn-dark" id="shareBtn">Share Shaya Music</button>
+</section>
+
+<footer>© 2026 Shaya Earn Network • Shaya Music<br>Only play music you own or have permission to use</footer>
 </main>
 
-<div class="player"><div class="now"><div class="cover">🎵</div>
-<div class="song-info"><b id="nowTitle">Choose a song</b><span id="nowArtist">Shaya Music</span></div>
-<button class="icon-btn" id="favBtn">🤍</button><a class="icon-btn" id="downloadBtn" href="#" download>⬇️</a></div>
-<input type="range" id="seek" value="0" min="0" max="100"><div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
-<div class="controls"><button class="ctrl" id="shuffleBtn">🔀</button><button class="ctrl" id="prevBtn">⏮️</button>
-<button class="main-play" id="playBtn">▶</button><button class="ctrl" id="nextBtn">⏭️</button><button class="ctrl" id="repeatBtn">🔁</button></div></div>
+<div class="player">
+<div class="now"><div class="cover">🎵</div>
+<div class="song-info"><b id="nowTitle">Choose a song</b><span id="nowArtist">Upload MP3 to play</span></div>
+<button class="icon-btn" id="favBtn">🤍</button></div>
+<input type="range" id="seek" value="0" min="0" max="100">
+<div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+<div class="controls">
+<button class="ctrl" id="shuffleBtn">🔀</button>
+<button class="ctrl" id="prevBtn">⏮️</button>
+<button class="main-play" id="playBtn">▶</button>
+<button class="ctrl" id="nextBtn">⏭️</button>
+<button class="ctrl" id="repeatBtn">🔁</button>
+</div></div>
 <audio id="audio"></audio>
 
 <script>
-let songs=[],queue=[],current=-1,cat='all',shown=50,shuffle=false,repeat=false;
-let favorites=JSON.parse(localStorage.getItem('shayaMusicFavs')||'[]');
+let songs=[],queue=[],current=-1,shuffle=false,repeat=false;
 const $=id=>document.getElementById(id),audio=$('audio');
-const cats=['all','Amapiano','Gospel','House','Hip Hop','R&B','Afro Pop','Maskandi','Kwaito','Rock','Pop','favorites'];
-$('filters').innerHTML=cats.map(c=>`<button class="filter ${c==='all'?'active':''}" data-cat="${c}">${c==='all'?'All':c==='favorites'?'❤️ Favorites':c}</button>`).join('');
-function songId(s){return s.src||s.artist+' - '+s.title}
-function isFav(s){return favorites.includes(songId(s))}
 function esc(t){return String(t||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 function render(){
  const q=$('search').value.toLowerCase();
- const list=songs.filter(s=>(cat==='all'||s.cat===cat||(cat==='favorites'&&isFav(s)))&&(!q||(s.title+' '+s.artist+' '+s.cat).toLowerCase().includes(q)));
- queue=list;
- $('songCount').innerText='Showing '+Math.min(shown,list.length)+' of '+list.length+' songs • Total catalog '+songs.length;
- $('songList').innerHTML=list.slice(0,shown).map((s,i)=>`<div class="song">
- <div class="cover">${esc(s.emoji||'🎵')}</div>
- <div class="song-info"><b>${esc(s.title)}</b><span>${esc(s.artist)} • ${esc(s.cat)}${s.download?' • Free Download':' • Official Listen'}</span></div>
- <button class="icon-btn" onclick="toggleFavByIndex(${i})">${isFav(s)?'❤️':'🤍'}</button>
- ${s.download&&s.src?`<a class="icon-btn" href="${esc(s.src)}" download>⬇️</a><button class="icon-btn play-btn" onclick="playSong(${i})">▶</button>`:`<button class="icon-btn play-btn" onclick="official(${i})">▶</button>`}
- </div>`).join('')||'<p class="mut" style="margin-top:14px">No songs found.</p>';
- $('loadMore').style.display=list.length>shown?'block':'none';
+ queue=songs.filter(s=>!q||s.title.toLowerCase().includes(q));
+ $('count').innerText=songs.length?queue.length+' of '+songs.length+' songs in playlist':'No songs yet. Upload MP3s to start.';
+ $('list').innerHTML=queue.map((s,i)=>`<div class="song ${queue[current]===s?'active':''}">
+ <div class="cover">🎵</div>
+ <div class="song-info"><b>${esc(s.title)}</b><span>${esc(s.size)} MB</span></div>
+ <button class="icon-btn" onclick="removeSong(${i})">✕</button>
+ <button class="icon-btn play-btn" onclick="playSong(${i})">▶</button></div>`).join('');
 }
-function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('shayaMusicFavs',JSON.stringify(favorites));render();updateFavBtn()}
-function toggleFavByIndex(i){if(queue[i])toggleFav(songId(queue[i]))}
-function official(i){const s=queue[i];if(s)window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(s.artist+' '+s.title+' official audio'),'_blank')}
-function playSong(i){current=i;const s=queue[i];if(!s||!s.src){official(i);return}audio.src=s.src;audio.play();$('nowTitle').innerText=s.title;$('nowArtist').innerText=s.artist+' • '+s.cat;$('downloadBtn').href=s.src;$('playBtn').innerText='⏸';updateFavBtn()}
-function updateFavBtn(){const s=queue[current];$('favBtn').innerText=s&&isFav(s)?'❤️':'🤍'}
-$('favBtn').onclick=()=>{if(queue[current])toggleFav(songId(queue[current]))};
-$('playBtn').onclick=()=>{if(current<0){const i=queue.findIndex(s=>s.src);playSong(i<0?0:i);return}if(audio.paused){audio.play();$('playBtn').innerText='⏸'}else{audio.pause();$('playBtn').innerText='▶'}};
-function playable(){return queue.map((s,i)=>s.src?i:-1).filter(i=>i>=0)}
-function next(){const p=playable();if(!p.length)return;let n=p.find(i=>i>current);playSong(shuffle?p[Math.floor(Math.random()*p.length)]:(n===undefined?p[0]:n))}
-function prev(){const p=playable();if(!p.length)return;let n=[...p].reverse().find(i=>i<current);playSong(n===undefined?p[p.length-1]:n)}
+function playSong(i){
+ current=i;const s=queue[i];if(!s)return;
+ audio.src=s.src;audio.play();
+ $('nowTitle').innerText=s.title;$('nowArtist').innerText='My Playlist';
+ $('playBtn').innerText='⏸';render();
+ if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:'Shaya Music'});
+}
+function removeSong(i){
+ const s=queue[i];songs=songs.filter(x=>x!==s);URL.revokeObjectURL(s.src);
+ if(current>=queue.length-1)current=-1;render();
+}
+$('drop').onclick=()=>$('file').click();
+$('file').onchange=()=>{
+ const added=[...$('file').files].map(f=>({title:f.name.replace(/\.[^.]+$/,''),size:(f.size/1024/1024).toFixed(2),src:URL.createObjectURL(f)}));
+ songs.push(...added);$('search').value='';render();
+ if(added.length&&current<0)playSong(songs.length-added.length);
+};
+$('clearBtn').onclick=()=>{songs.forEach(s=>URL.revokeObjectURL(s.src));songs=[];queue=[];current=-1;audio.pause();audio.removeAttribute('src');$('nowTitle').innerText='Choose a song';$('nowArtist').innerText='Upload MP3 to play';$('playBtn').innerText='▶';render()};
+$('search').oninput=render;
+$('playBtn').onclick=()=>{
+ if(current<0){if(queue.length)playSong(0);else $('file').click();return}
+ if(audio.paused){audio.play();$('playBtn').innerText='⏸'}else{audio.pause();$('playBtn').innerText='▶'}
+};
+function next(){if(queue.length)playSong(shuffle?Math.floor(Math.random()*queue.length):(current+1)%queue.length)}
+function prev(){if(queue.length)playSong((current-1+queue.length)%queue.length)}
 $('nextBtn').onclick=next;$('prevBtn').onclick=prev;
 $('shuffleBtn').onclick=e=>{shuffle=!shuffle;e.target.classList.toggle('on',shuffle)};
 $('repeatBtn').onclick=e=>{repeat=!repeat;audio.loop=repeat;e.target.classList.toggle('on',repeat)};
+$('favBtn').onclick=e=>{e.target.innerText=e.target.innerText==='❤️'?'🤍':'❤️'};
 audio.onended=()=>{if(!repeat)next()};
 function fmt(t){if(!isFinite(t))return'0:00';t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 audio.ontimeupdate=()=>{$('cur').innerText=fmt(audio.currentTime);$('dur').innerText=fmt(audio.duration);if(audio.duration)$('seek').value=audio.currentTime/audio.duration*100};
 $('seek').oninput=e=>{if(audio.duration)audio.currentTime=e.target.value/100*audio.duration};
-$('search').oninput=()=>{shown=50;render()};
-$('loadMore').onclick=()=>{shown+=50;render()};
-document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');cat=b.dataset.cat;shown=50;render()});
-$('drop').onclick=()=>$('file').click();
-$('file').onchange=()=>{const my=[...$('file').files].map(f=>({title:f.name.replace(/\.[^.]+$/,''),artist:'My MP3',cat:'Pop',src:URL.createObjectURL(f),emoji:'📂',download:true}));songs.unshift(...my);cat='all';render();playSong(0);$('library').scrollIntoView({behavior:'smooth'})};
-$('shareBtn').onclick=async()=>{const d={title:'Shaya Music',text:'Free music & SA artists',url:'https://shayaearnnetworkza.github.io/shaya-music/'};if(navigator.share){try{await navigator.share(d)}catch(e){}}else{await navigator.clipboard.writeText(d.url);alert('Link copied')}};
-let deferredPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').style.display='block'});
+$('shareBtn').onclick=async()=>{
+ const d={title:'Shaya Music',text:'Upload MP3 and make your playlist',url:'https://shayaearnnetworkza.github.io/shaya-music/'};
+ if(navigator.share){try{await navigator.share(d)}catch(e){}}
+ else{await navigator.clipboard.writeText(d.url);alert('Link copied')}
+};
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').style.display='block'});
 $('installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').style.display='none'}};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
-fetch('songs.json?v='+Date.now()).then(r=>r.json()).then(data=>{songs=data;render()}).catch(()=>{$('songCount').innerText='songs.json not found. Upload songs.json next to index.html.'});
+render();
 </script>
 <!-- PASTE ONCLICKA SCRIPT 477679 HERE, INPAGE 6157595 -->
 </body></html>
