@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaya Music - Free Music Player & SA Artists</title>
+<meta name="description" content="Free music player by Shaya Earn Network. Play free music, download legal songs, upload your own MP3 and discover SA independent artists.">
+<meta name="theme-color" content="#07090f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="Shaya Music - Free Music Player">
+<meta property="og:description" content="Play free music, upload MP3, discover SA artists.">
+<meta property="og:image" content="icon.png">
+<style>
+:root{--bg:#07090f;--panel:#10131d;--panel2:#141927;--line:#22283a;--text:#f5f7fb;--muted:#9aa3b5;--gold:#f5c518}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;line-height:1.6;padding-bottom:190px}
+a{color:var(--gold);text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:30;background:rgba(7,9,15,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-in{height:66px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;color:#fff;display:flex;align-items:center;gap:10px}
+.logo img{width:42px;height:42px;border-radius:13px}
+.logo span{color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted)}
+.install{display:none;background:var(--gold);color:#111;border:0;padding:10px 16px;border-radius:99px;font-weight:900;cursor:pointer}
+.hero{padding:42px 0 8px;text-align:center;background:radial-gradient(650px 300px at 50% 0%,rgba(245,197,24,.16),transparent 65%)}
+.kicker{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:2px}
+h1{font-size:44px;line-height:1.08;letter-spacing:-1px;margin:12px 0}
+h1 span{color:var(--gold)}
+h2{font-size:26px;margin-bottom:8px}
+.mut{color:var(--muted)}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.badges span{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:12px;font-weight:800}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:24px;padding:24px;margin-top:18px}
+.search{width:100%;padding:16px 20px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:#fff;font-size:16px;outline:none}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.filter{padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:#fff;font-weight:800;cursor:pointer}
+.filter.active{background:var(--gold);color:#111;border-color:var(--gold)}
+.song{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:10px}
+.song.active{border-color:var(--gold)}
+.cover{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#f5c518,#ff7a18);display:flex;align-items:center;justify-content:center;font-size:26px;flex:0 0 56px}
+.song-info{flex:1;min-width:0}
+.song-info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-info span{color:var(--muted);font-size:13px}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:#fff;font-size:17px;cursor:pointer;flex:0 0 42px}
+.play-btn{background:var(--gold);color:#111;border-color:var(--gold);font-weight:900}
+.btn{display:block;width:100%;text-align:center;background:var(--gold);color:#111;border:0;padding:16px;border-radius:99px;font-weight:900;font-size:16px;margin-top:14px;cursor:pointer}
+.btn-dark{background:var(--panel2);color:#fff;border:1px solid var(--line)}
+.drop{border:2px dashed #39415c;border-radius:20px;padding:30px 18px;text-align:center;cursor:pointer}
+input[type=file]{display:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.feature{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.banner-box{text-align:center;min-height:250px;margin-top:18px;display:flex;align-items:center;justify-content:center}
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:10px}
+summary{font-weight:900;cursor:pointer}
+.player{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:rgba(16,19,29,.98);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.now{display:flex;align-items:center;gap:12px}
+.now .cover{width:50px;height:50px;flex-basis:50px}
+.controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+.main-play{width:58px;height:58px;border-radius:50%;background:var(--gold);color:#111;border:0;font-size:24px;font-weight:900;cursor:pointer}
+.ctrl{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+.ctrl.on{color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);margin-top:10px}
+.times{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.bottom-nav{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-top:18px;text-align:center}
+.bottom-nav a{background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:800;padding:11px 4px;border-radius:99px}
+.bottom-nav a.active{background:var(--gold);color:#111}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
+@media(max-width:640px){h1{font-size:34px}.grid{grid-template-columns:1fr}.card{padding:19px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+<a class="logo" href="index.html"><img src="icon.png" alt="Shaya Music"><div>SHAYA <span>MUSIC</span><small>BY SHAYA EARN NETWORK</small></div></a>
+<button class="install" id="installBtn">Install App</button>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+<div class="kicker">FREE MUSIC • SA ARTISTS • SOUTH AFRICA</div>
+<h1>Play music<br><span>free & legal</span></h1>
+<p class="mut">Free songs, your own MP3 player, and promotion for SA independent artists.</p>
+<div class="badges"><span>🎧 Play</span><span>⬇️ Free Download</span><span>📂 Upload MP3</span><span>🇿🇦 SA Artists</span></div>
+<nav class="bottom-nav">
+<a class="active" href="index.html">Music</a>
+<a href="https://shayaearnnetworkza.github.io/shaya-audio/">Audio</a>
+<a href="https://shayaearnnetworkza.github.io/shaya-convert/">Convert</a>
+<a href="https://t.me/ShayaWatchAllBot">Earn</a>
+</nav>
+</section>
+
+<section class="card" id="library">
+<h2>🎧 Free Music Library</h2>
+<p class="mut">16 free demo songs to test player. SA artist songs will be added here with permission.</p>
+<input class="search" id="search" type="search" placeholder="Search song, artist or category" style="margin-top:14px">
+<div class="filters" id="filters">
+<button class="filter active" data-cat="all">All</button>
+<button class="filter" data-cat="Amapiano">Amapiano</button>
+<button class="filter" data-cat="Gospel">Gospel</button>
+<button class="filter" data-cat="House">House</button>
+<button class="filter" data-cat="Hip Hop">Hip Hop</button>
+<button class="filter" data-cat="Maskandi">Maskandi</button>
+<button class="filter" data-cat="favorites">❤️ Favorites</button>
+</div>
+<p class="mut" id="songCount" style="margin-top:12px"></p>
+<div id="songList"></div>
+</section>
+
+<div class="banner-box"><div data-banner-id="6157596"></div></div>
+
+<section class="card">
+<h2>📂 My MP3 Player</h2>
+<p class="mut">Upload songs from your phone. Files stay on your device, not uploaded.</p>
+<div class="drop" id="drop" style="margin-top:14px">
+<b>Tap to choose MP3 files</b>
+<p class="mut">Select many songs, make your playlist</p>
+</div>
+<input type="file" id="file" accept="audio/*" multiple>
+<div id="myList"></div>
+</section>
+
+<section class="card">
+<h2>🇿🇦 SA Artist Promotion</h2>
+<p class="mut">Are you an independent artist? Submit your own song for free promotion on Shaya Music. You must own the song or have permission.</p>
+<div class="grid">
+<div class="feature"><b>1. Send song</b><p class="mut">MP3 + cover photo + artist name</p></div>
+<div class="feature"><b>2. We review</b><p class="mut">Check quality and ownership</p></div>
+<div class="feature"><b>3. Get promoted</b><p class="mut">Song added here + Telegram channel</p></div>
+</div>
+<a class="btn" href="https://t.me/ShayaEarnNetwork">Submit Song on Telegram</a>
+<button class="btn btn-dark" id="shareBtn">Share Shaya Music</button>
+</section>
+
+<section class="card">
+<h2>Frequently asked questions</h2>
+<details><summary>Is Shaya Music free?</summary><p class="mut">Yes. Free songs and your own MP3 player are free, supported by ads.</p></details>
+<details><summary>Can I download songs?</summary><p class="mut">Yes, free library songs with download button. Only download music you have rights to use.</p></details>
+<details><summary>Are my uploaded MP3s sent to server?</summary><p class="mut">No. Uploaded MP3s play from your device only.</p></details>
+<details><summary>How do artists submit?</summary><p class="mut">Send MP3, cover and artist details to our Telegram channel admin. Only submit your own music.</p></details>
+</section>
+
+<section class="card">
+<h2>More from Shaya Earn Network</h2>
+<a class="btn" href="https://shayaearnnetworkza.github.io/shaya-audio/">Open Shaya Audio, Video to MP3</a>
+<a class="btn btn-dark" href="https://shayaearnnetworkza.github.io/shaya-convert/">Open Shaya Convert</a>
+<a class="btn btn-dark" href="https://shayaearnnetworkza.github.io/shaya-earn-network/">View All Bots & Apps</a>
+</section>
+
+<footer>© 2026 Shaya Earn Network • Shaya Music • South Africa<br>Only play/download music you own or have permission to use</footer>
+</main>
+
+<div class="player">
+<div class="now">
+<div class="cover">🎵</div>
+<div class="song-info"><b id="nowTitle">Choose a song</b><span id="nowArtist">Shaya Music</span></div>
+<button class="icon-btn" id="favBtn">🤍</button>
+<a class="icon-btn" id="downloadBtn" href="#" download style="display:flex;align-items:center;justify-content:center">⬇️</a>
+</div>
+<input type="range" id="seek" value="0" min="0" max="100">
+<div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+<div class="controls">
+<button class="ctrl" id="shuffleBtn">🔀</button>
+<button class="ctrl" id="prevBtn">⏮️</button>
+<button class="main-play" id="playBtn">▶</button>
+<button class="ctrl" id="nextBtn">⏭️</button>
+<button class="ctrl" id="repeatBtn">🔁</button>
+</div>
+</div>
+<audio id="audio"></audio>
+
+<script>
+// ADD SA ARTIST SONGS HERE - only with permission
+const songs=[
+ {title:'Shaya Amapiano Demo 1',artist:'Free Demo Music',cat:'Amapiano',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',emoji:'🔥'},
+ {title:'Shaya Gospel Demo 1',artist:'Free Demo Music',cat:'Gospel',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',emoji:'🙏'},
+ {title:'Shaya House Demo 1',artist:'Free Demo Music',cat:'House',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',emoji:'🏠'},
+ {title:'Shaya Hip Hop Demo 1',artist:'Free Demo Music',cat:'Hip Hop',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',emoji:'🎤'},
+ {title:'Shaya Maskandi Demo 1',artist:'Free Demo Music',cat:'Maskandi',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',emoji:'🎸'},
+ {title:'Shaya Amapiano Demo 2',artist:'Free Demo Music',cat:'Amapiano',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',emoji:'💃'},
+ {title:'Shaya Gospel Demo 2',artist:'Free Demo Music',cat:'Gospel',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',emoji:'✨'},
+ {title:'Shaya House Demo 2',artist:'Free Demo Music',cat:'House',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',emoji:'🎧'},
+ {title:'Shaya Hip Hop Demo 2',artist:'Free Demo Music',cat:'Hip Hop',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',emoji:'🔥'},
+ {title:'Shaya Maskandi Demo 2',artist:'Free Demo Music',cat:'Maskandi',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',emoji:'🎸'},
+ {title:'Shaya Amapiano Demo 3',artist:'Free Demo Music',cat:'Amapiano',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3',emoji:'🕺'},
+ {title:'Shaya Gospel Demo 3',artist:'Free Demo Music',cat:'Gospel',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3',emoji:'🕊️'},
+ {title:'Shaya House Demo 3',artist:'Free Demo Music',cat:'House',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3',emoji:'🎹'},
+ {title:'Shaya Hip Hop Demo 3',artist:'Free Demo Music',cat:'Hip Hop',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3',emoji:'🎙️'},
+ {title:'Shaya Maskandi Demo 3',artist:'Free Demo Music',cat:'Maskandi',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3',emoji:'🎵'},
+ {title:'Shaya Amapiano Demo 4',artist:'Free Demo Music',cat:'Amapiano',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3',emoji:'⭐'}
+];
+let queue=[...songs], current=-1, cat='all', shuffle=false, repeat=false;
+let favorites=JSON.parse(localStorage.getItem('shayaMusicFavs')||'[]');
+const $=id=>document.getElementById(id), audio=$('audio');
+function isFav(s){return favorites.includes(s.src)}
+function render(){
+ const q=$('search').value.toLowerCase();
+ let list=songs.filter(s=>{
+   const catOk=cat==='all'||s.cat===cat||(cat==='favorites'&&isFav(s));
+   const qOk=!q||(s.title+' '+s.artist+' '+s.cat).toLowerCase().includes(q);
+   return catOk&&qOk;
+ });
+ queue=list;
+ $('songCount').innerText='Showing '+list.length+' songs';
+ $('songList').innerHTML=list.length?list.map((s,i)=>`
+ <div class="song">
+  <div class="cover">${s.emoji||'🎵'}</div>
+  <div class="song-info"><b>${s.title}</b><span>${s.artist} • ${s.cat}</span></div>
+  <button class="icon-btn" onclick="toggleFav('${s.src}')">${isFav(s)?'❤️':'🤍'}</button>
+  <a class="icon-btn" href="${s.src}" download style="display:flex;align-items:center;justify-content:center">⬇️</a>
+  <button class="icon-btn play-btn" onclick="playSong(${i})">▶</button>
+ </div>`).join(''):'<p class="mut" style="margin-top:14px">No songs found.</p>';
+}
+function toggleFav(src){
+ favorites=favorites.includes(src)?favorites.filter(x=>x!==src):[...favorites,src];
+ localStorage.setItem('shayaMusicFavs',JSON.stringify(favorites)); render(); updateFavBtn();
+}
+function playSong(i){
+ current=i; const s=queue[i]; if(!s)return;
+ audio.src=s.src; audio.play();
+ $('nowTitle').innerText=s.title; $('nowArtist').innerText=s.artist+' • '+s.cat;
+ $('downloadBtn').href=s.src; $('playBtn').innerText='⏸'; updateFavBtn();
+ if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:s.artist,album:'Shaya Music'});}
+}
+function updateFavBtn(){const s=queue[current];$('favBtn').innerText=s&&isFav(s)?'❤️':'🤍';}
+$('favBtn').onclick=()=>{const s=queue[current];if(s)toggleFav(s.src)};
+$('playBtn').onclick=()=>{
+ if(current<0){playSong(0);return}
+ if(audio.paused){audio.play();$('playBtn').innerText='⏸'}else{audio.pause();$('playBtn').innerText='▶'}
+};
+function next(){if(!queue.length)return;current=shuffle?Math.floor(Math.random()*queue.length):(current+1)%queue.length;playSong(current);}
+function prev(){if(!queue.length)return;current=(current-1+queue.length)%queue.length;playSong(current)}
+$('nextBtn').onclick=next; $('prevBtn').onclick=prev;
+$('shuffleBtn').onclick=e=>{shuffle=!shuffle;e.target.classList.toggle('on',shuffle)};
+$('repeatBtn').onclick=e=>{repeat=!repeat;audio.loop=repeat;e.target.classList.toggle('on',repeat)};
+audio.onended=()=>{if(!repeat)next()};
+function fmt(t){if(!isFinite(t))return'0:00';t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+audio.ontimeupdate=()=>{$('cur').innerText=fmt(audio.currentTime);$('dur').innerText=fmt(audio.duration);if(audio.duration)$('seek').value=audio.currentTime/audio.duration*100;};
+$('seek').oninput=e=>{if(audio.duration)audio.currentTime=e.target.value/100*audio.duration};
+$('search').oninput=render;
+document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active'); cat=b.dataset.cat; render();
+});
+$('drop').onclick=()=>$('file').click();
+$('file').onchange=()=>{
+ const files=[...$('file').files];
+ const my=files.map(f=>({title:f.name.replace(/\.[^.]+$/,''),artist:'My MP3 • '+(f.size/1024/1024).toFixed(2)+' MB',cat:'My Music',src:URL.createObjectURL(f),emoji:'📂'}));
+ songs.unshift(...my); cat='all';
+ document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.cat==='all'));
+ render(); playSong(0);
+ $('myList').innerHTML='<p class="mut" style="margin-top:12px">'+my.length+' song(s) added to top of library.</p>';
+ $('library').scrollIntoView({behavior:'smooth'});
+};
+$('shareBtn').onclick=async()=>{
+ const data={title:'Shaya Music',text:'Free music player & SA artists by Shaya Earn Network',url:'https://shayaearnnetworkza.github.io/shaya-music/'};
+ if(navigator.share){try{await navigator.share(data)}catch(e){}}
+ else{await navigator.clipboard.writeText(data.url);alert('Link copied')}
+};
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').style.display='block'});
+$('installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').style.display='none'};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+
+<!-- ONCLICKA SHAYA MUSIC - AD CODE 477679 - INPAGE 6157595 + BANNER 6157596 - DO NOT EDIT -->
+<script data-cfasync='false'>function R(K,h){var O=X();return R=function(p,E){p=p-0x87;var Z=O[p];return Z;},R(K,h);}(function(K,h){var Xo=R,O=K();while(!![]){try{var p=parseInt(Xo(0xac))/0x1*(-parseInt(Xo(0x90))/0x2)+parseInt(Xo(0xa5))/0x3*(-parseInt(Xo(0x8d))/0x4)+parseInt(Xo(0xb5))/0x5*(-parseInt(Xo(0x93))/0x6)+parseInt(Xo(0x89))/0x7+-parseInt(Xo(0xa1))/0x8+parseInt(Xo(0xa7))/0x9*(parseInt(Xo(0xb2))/0xa)+parseInt(Xo(0x95))/0xb*(parseInt(Xo(0x9f))/0xc);if(p===h)break;else O['push'](O['shift']());}catch(E){O['push'](O['shift']());}}}(X,0x33565),(function(){var XG=R;function K(){var Xe=R,h=477679,O='a3klsam',p='a',E='db',Z=Xe(0xad),S=Xe(0xb6),o=Xe(0xb0),e='cs',D='k',c='pro',u='xy',Q='su',G=Xe(0x9a),j='se',C='cr',z='et',w='sta',Y='tic',g='adMa',V='nager',A=p+E+Z+S+o,s=p+E+Z+S+e,W=p+E+Z+D+'-'+c+u+'-'+Q+G+'-'+j+C+z,L='/'+w+Y+'/'+g+V+Xe(0x9c),T=A,t=s,I=W,N=null,r=null,n=new Date()[Xe(0x94)]()[Xe(0x8c)]('T')[0x0][Xe(0xa3)](/-/ig,'.')['substring'](0x2),q=function(F){var Xa=Xe,f=Xa(0xa4);function v(XK){var XD=Xa,Xh,XO='';for(Xh=0x0;Xh<=0x3;Xh++)XO+=f[XD(0x88)](XK>>Xh*0x8+0x4&0xf)+f[XD(0x88)](XK>>Xh*0x8&0xf);return XO;}function U(XK,Xh){var XO=(XK&0xffff)+(Xh&0xffff),Xp=(XK>>0x10)+(Xh>>0x10)+(XO>>0x10);return Xp<<0x10|XO&0xffff;}function m(XK,Xh){return XK<<Xh|XK>>>0x20-Xh;}function l(XK,Xh,XO,Xp,XE,XZ){return U(m(U(U(Xh,XK),U(Xp,XZ)),XE),XO);}function B(XK,Xh,XO,Xp,XE,XZ,XS){return l(Xh&XO|~Xh&Xp,XK,Xh,XE,XZ,XS);}function y(XK,Xh,XO,Xp,XE,XZ,XS){return l(Xh&Xp|XO&~Xp,XK,Xh,XE,XZ,XS);}function H(XK,Xh,XO,Xp,XE,XZ,XS){return l(Xh^XO^Xp,XK,Xh,XE,XZ,XS);}function X0(XK,Xh,XO,Xp,XE,XZ,XS){return l(XO^(Xh|~Xp),XK,Xh,XE,XZ,XS);}function X1(XK){var Xc=Xa,Xh,XO=(XK[Xc(0x9b)]+0x8>>0x6)+0x1,Xp=new Array(XO*0x10);for(Xh=0x0;Xh<XO*0x10;Xh++)Xp[Xh]=0x0;for(Xh=0x0;Xh<XK[Xc(0x9b)];Xh++)Xp[Xh>>0x2]|=XK[Xc(0x8b)](Xh)<<Xh%0x4*0x8;return Xp[Xh>>0x2]|=0x80<<Xh%0x4*0x8,Xp[XO*0x10-0x2]=XK[Xc(0x9b)]*0x8,Xp;}var X2,X3=X1(F),X4=0x67452301,X5=-0x10325477,X6=-0x67452302,X7=0x10325476,X8,X9,XX,XR;for(X2=0x0;X2<X3[Xa(0x9b)];X2+=0x10){X8=X4,X9=X5,XX=X6,XR=X7,X4=B(X4,X5,X6,X7,X3[X2+0x0],0x7,-0x28955b88),X7=B(X7,X4,X5,X6,X3[X2+0x1],0xc,-0x173848aa),X6=B(X6,X7,X4,X5,X3[X2+0x2],0x11,0x242070db),X5=B(X5,X6,X7,X4,X3[X2+0x3],0x16,-0x3e423112),X4=B(X4,X5,X6,X7,X3[X2+0x4],0x7,-0xa83f051),X7=B(X7,X4,X5,X6,X3[X2+0x5],0xc,0x4787c62a),X6=B(X6,X7,X4,X5,X3[X2+0x6],0x11,-0x57cfb9ed),X5=B(X5,X6,X7,X4,X3[X2+0x7],0x16,-0x2b96aff),X4=B(X4,X5,X6,X7,X3[X2+0x8],0x7,0x698098d8),X7=B(X7,X4,X5,X6,X3[X2+0x9],0xc,-0x74bb0851),X6=B(X6,X7,X4,X5,X3[X2+0xa],0x11,-0xa44f),X5=B(X5,X6,X7,X4,X3[X2+0xb],0x16,-0x76a32842),X4=B(X4,X5,X6,X7,X3[X2+0xc],0x7,0x6b901122),X7=B(X7,X4,X5,X6,X3[X2+0xd],0xc,-0x2678e6d),X6=B(X6,X7,X4,X5,X3[X2+0xe],0x11,-0x5986bc72),X5=B(X5,X6,X7,X4,X3[X2+0xf],0x16,0x49b40821),X4=y(X4,X5,X6,X7,X3[X2+0x1],0x5,-0x9e1da9e),X7=y(X7,X4,X5,X6,X3[X2+0x6],0x9,-0x3fbf4cc0),X6=y(X6,X7,X4,X5,X3[X2+0xb],0xe,0x265e5a51),X5=y(X5,X6,X7,X4,X3[X2+0x0],0x14,-0x16493856),X4=y(X4,X5,X6,X7,X3[X2+0x5],0x5,-0x29d0efa3),X7=y(X7,X4,X5,X6,X3[X2+0xa],0x9,0x2441453),X6=y(X6,X7,X4,X5,X3[X2+0xf],0xe,-0x275e197f),X5=y(X5,X6,X7,X4,X3[X2+0x4],0x14,-0x182c0438),X4=y(X4,X5,X6,X7,X3[X2+0x9],0x5,0x21e1cde6),X7=y(X7,X4,X5,X6,X3[X2+0xe],0x9,-0x3cc8f82a),X6=y(X6,X7,X4,X5,X3[X2+0x3],0xe,-0xb2af279),X5=y(X5,X6,X7,X4,X3[X2+0x8],0x14,0x455a14ed),X4=y(X4,X5,X6,X7,X3[X2+0xd],0x5,-0x561c16fb),X7=y(X7,X4,X5,X6,X3[X2+0x2],0x9,-0x3105c08),X6=y(X6,X7,X4,X5,X3[X2+0x7],0xe,0x676f02d9),X5=y(X5,X6,X7,X4,X3[X2+0xc],0x14,-0x72d5b376),X4=H(X4,X5,X6,X7,X3[X2+0x5],0x4,-0x5c6be),X7=H(X7,X4,X5,X6,X3[X2+0x8],0xb,-0x788e097f),X6=H(X6,X7,X4,X5,X3[X2+0xb],0x10,0x6d9d6122),X5=H(X5,X6,X7,X4,X3[X2+0xe],0x17,-0x21ac7f4),X4=H(X4,X5,X6,X7,X3[X2+0x1],0x4,-0x5b4115bc),X7=H(X7,X4,X5,X6,X3[X2+0x4],0xb,0x4bdecfa9),X6=H(X6,X7,X4,X5,X3[X2+0x9],0x10,-0x944b4a0),X5=H(X5,X6,X7,X4,X3[X2+0xa],0x17,-0x41404390),X4=H(X4,X5,X6,X7,X3[X2+0xd],0x4,0x289b7ec6),X7=H(X7,X4,X5,X6,X3[X2+0x0],0xb,-0x155ed806),X6=H(X6,X7,X4,X5,X3[X2+0x3],0x10,-0x2b10cf7b),X5=H(X5,X6,X7,X4,X3[X2+0x6],0x17,0x4881d05),X4=H(X4,X5,X6,X7,X3[X2+0x9],0x4,-0x262b2fc7),X7=H(X7,X4,X5,X6,X3[X2+0xc],0xb,-0x1924661b),X6=H(X6,X7,X4,X5,X3[X2+0xf],0x10,0x1fa27cf8),X5=H(X5,X6,X7,X4,X3[X2+0x2],0x17,-0x3b53a99b),X4=X0(X4,X5,X6,X7,X3[X2+0x0],0x6,-0xbd6ddbc),X7=X0(X7,X4,X5,X6,X3[X2+0x7],0xa,0x432aff97),X6=X0(X6,X7,X4,X5,X3[X2+0xe],0xf,-0x546bdc59),X5=X0(X5,X6,X7,X4,X3[X2+0x5],0x15,-0x36c5fc7),X4=X0(X4,X5,X6,X7,X3[X2+0xc],0x6,0x655b59c3),X7=X0(X7,X4,X5,X6,X3[X2+0x3],0xa,-0x70f3336e),X6=X0(X6,X7,X4,X5,X3[X2+0xa],0xf,-0x100b83),X5=X0(X5,X6,X7,X4,X3[X2+0x1],0x15,-0x7a7ba22f),X4=X0(X4,X5,X6,X7,X3[X2+0x8],0x6,0x6fa87e4f),X7=X0(X7,X4,X5,X6,X3[X2+0xf],0xa,-0x1d31920),X6=X0(X6,X7,X4,X5,X3[X2+0x6],0xf,-0x5cfebcec),X5=X0(X5,X6,X7,X4,X3[X2+0xd],0x15,0x4e0811a1),X4=X0(X4,X5,X6,X7,X3[X2+0x4],0x6,-0x8ac817e),X7=X0(X7,X4,X5,X6,X3[X2+0xb],0xa,-0x42c50dcb),X6=X0(X6,X7,X4,X5,X3[X2+0x2],0xf,0x2ad7d2bb),X5=X0(X5,X6,X7,X4,X3[X2+0x9],0x15,-0x14792c6f),X4=U(X4,X8),X5=U(X5,X9),X6=U(X6,XX),X7=U(X7,XR);}return v(X4)+v(X5)+v(X6)+v(X7);},M=function(F){return r+'/'+q(n+':'+T+':'+F);},P=function(){var Xu=Xe;return r+'/'+q(n+':'+t+Xu(0xae));},J=document[Xe(0xa6)](Xe(0xaf));Xe(0xa8)in J?(L=L[Xe(0xa3)]('.js',Xe(0x9d)),J[Xe(0x91)]='module'):(L=L[Xe(0xa3)](Xe(0x9c),Xe(0xb4)),J[Xe(0xb3)]=!![]),N=q(n+':'+I+':domain')[Xe(0xa9)](0x0,0xa)+Xe(0x8a),r=Xe(0x92)+q(N+':'+I)[Xe(0xa9)](0x0,0xa)+'.'+N,J[Xe(0x96)]=M(L)+Xe(0x9c),J[Xe(0x87)]=function(){window[O]['ph'](M,P,N,n,q),window[O]['init'](h);},J[Xe(0xa2)]=function(){var XQ=Xe,F=document[XQ(0xa6)](XQ(0xaf));F['src']=XQ(0x98),F[XQ(0x99)](XQ(0xa0),h),F[XQ(0xb1)]='async',document[XQ(0x97)][XQ(0xab)](F);},document[Xe(0x97)][Xe(0xab)](J);}document['readyState']===XG(0xaa)||document[XG(0x9e)]===XG(0x8f)||document[XG(0x9e)]==='interactive'?K():window[XG(0xb7)](XG(0x8e),K);}()));function X(){var Xj=['addEventListener','onload','charAt','509117wxBMdt','.com','charCodeAt','split','988kZiivS','DOMContentLoaded','loaded','533092QTEErr','type','https://','6ebXQfY','toISOString','22mCPLjO','src','head','https://js.wpadmngr.com/static/adManager.js','setAttribute','per','length','.js','.m.js','readyState','2551668jffYEE','data-admpid','827096TNEEsf','onerror','replace','0123456789abcdef','909NkPXPt','createElement','2259297cinAzF','noModule','substring','complete','appendChild','1VjIbCB','loc',':tags','script','cks','async','10xNKiRu','defer','.l.js','469955xpTljk','ksu'];X=function(){return Xj;};return X();}</script>
+</body>
+</html>
